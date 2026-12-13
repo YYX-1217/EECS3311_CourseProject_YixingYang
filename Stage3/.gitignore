@@ -1,0 +1,4 @@
+/eval/target/
+/course-demo/results/
+/course-demo/.kuma/
+__pycache__/
