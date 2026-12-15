@@ -1,0 +1,46 @@
+{
+  "mode": "Docker Preflight, local KUMA receiver",
+  "turns": [
+    {
+      "turn": 1,
+      "span_count": 1,
+      "model_span_count": 0,
+      "tools": [],
+      "output_checked": true
+    },
+    {
+      "turn": 2,
+      "span_count": 3,
+      "model_span_count": 0,
+      "tools": [
+        {
+          "name": "cost",
+          "asking_price_cad": 18000,
+          "first_year_cad": 24922
+        },
+        {
+          "name": "constraints",
+          "budget_cad": 17000,
+          "asking_price_cad": 18000,
+          "budget_status": "CONFLICT"
+        }
+      ],
+      "output_checked": true
+    },
+    {
+      "turn": 3,
+      "span_count": 1,
+      "model_span_count": 0,
+      "tools": [],
+      "output_checked": true
+    },
+    {
+      "turn": 4,
+      "span_count": 1,
+      "model_span_count": 0,
+      "tools": [],
+      "output_checked": true
+    }
+  ]
+}
+

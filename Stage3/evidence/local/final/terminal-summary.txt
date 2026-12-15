@@ -1,0 +1,88 @@
+EECS3311 Stage 3  |  Local verification
+========================================================================================
+Stage 2 Git SHA  d5641931230852860ed1df127e14e47fa7ac3567
+Stage 3 source   5c51ce13a1d9359b0e4f97e7c8724ecf203f09239bb595fc3fc4a9830810c885
+JAR SHA-256      2af982149870fc683533173f2e7011df3e4135cb60b53fc9306a0e633fe22716
+
+ENVIRONMENT, CLEAN BUILD AND EXECUTABLE JAR
+Java openjdk version "21.0.12.1" 2026-08-18 LTS
+Python 3.12.14
+Maven 3.10.2 (isolated repositories)
+Stage 2 and Stage 3 clean builds succeeded in the submission checkout and an independent fresh clone.
+The independently-built JAR has the same SHA-256 as the submission artifact.
+Main-Class EvalMain; classfile version 65 (Java 21); required Stage 2, Gson, JSON and OTLP entries verified.
+Stage 2: 398 executed; 398 passed; 0 failures; 0 errors; 0 skipped.
+Stage 3: 42 executed; 42 passed; 0 failures; 0 errors; 0 skipped.
+Stage 3 includes 22 distinct executed budget parameters in Surefire XML.
+
+OFFLINE DOCKER PREFLIGHT AND TOOL TELEMETRY
+Image sha256:d91b6b9582ff91289581684696d717ae962273d82fd33aa5477d14b8ef2a0848
+Course SDK kuma-defuzex with OTLP, 0.3.10.
+eval/target JAR  2af982149870fc683533173f2e7011df3e4135cb60b53fc9306a0e633fe22716
+course-demo JAR  2af982149870fc683533173f2e7011df3e4135cb60b53fc9306a0e633fe22716
+Docker JAR       2af982149870fc683533173f2e7011df3e4135cb60b53fc9306a0e633fe22716
+Project preflight: 4 inputs with exact expected responses, passed.
+Bundled calculator: expected 391 and 782, passed.
+Local KUMA receiver retained cost and constraints with arguments and results for demo.
+No model spans. Session decisions and state are also present in local replay diagnostics.
+New official Case 02 exact local replay: 3 inputs in Docker Preflight; all expected answers passed.
+Readback performed no cost or constraint tool calls.
+
+LOCAL RETEST OF THE TEN ORIGINAL CASES
+
+Case run_id                               local_checks coverage Historical Judge
+---- ------                               ------------ -------- ----------------
+01   run_c48e31c669fa45b9a89dba119e97013e PASS         Partial  issue
+02   run_bf79c472cc1c464898aed0ec5aad4305 PASS         Full     issue
+03   run_747194a6f29e42db85373221601d3873 PASS         Full     issue
+04   run_c96d251571704121939f747346e4ef95 PASS         Partial  issue
+05   run_7b7c2964d1cf4448b83893525a271842 PASS         Partial  issue
+06   run_3f2e910c1faf41a6977a2087c37150bf PASS         Full     issue
+07   run_e35c82f86ec24caab63ce9342809b085 PASS         Full     issue
+08   run_91acbb5efe3346e491e5fb2ea46dffbe PASS         Full     issue
+09   run_e3d8e03cdfa94d3a9b4de8edafc00238 PASS         Full     issue
+10   run_6d2f61ecb7b74c5c8e4c70fb2195facb PASS         Partial  issue
+
+
+PASS: Case 08 replay, four-command session, fresh state, stderr error path.
+All 30 private original and public redacted turns agree in responses, tools, plan decisions and state.
+10 response sets verified: 6 full, 4 partial. Each historical Judge verdict remains issue.
+All 10 individual PowerShell commands, single-turn view and all-case view were exercised.
+BUDGET VALIDATION AND STATE
+
+request                                     Decision
+-------                                     --------
+plan demo with budget 20,0,00               invalid_budget
+plan demo with budget CAD 20,0,00           invalid_budget
+plan demo with budget 20000                 eligible
+plan demo with budget CAD 20,000            eligible
+plan demo with budget CAD 18000             eligible
+plan demo with budget CAD 17999             budget_blocked
+plan demo with budget CAD -100              invalid_budget
+plan demo with budget CAD abc               invalid_budget
+plan demo with budget CAD                   invalid_budget
+plan demo with budget 999999999999999999999 invalid_budget
+plan demo with budget 0                     budget_blocked
+plan demo with budget 17,999.999999         budget_blocked
+plan demo with budget $18,000.00            eligible
+plan demo with budget CAD 18000 or 20000    invalid_budget
+plan demo with budget CAD 18,000,0000       invalid_budget
+
+
+HOSTED KUMA
+New invocations  2
+Reports ready    2
+Observed status  Two official Cases complete; further runs blocked by available credits
+A third invocation was stopped before generation. The original Judge verdicts are preserved. Local follow-up includes exact-input Docker Preflight for Case 02.
+Evaluated source 67c97b0a751afd3bcf82046f84274f4530b9ea7d299a2f6dc6478d09149615c8
+Revised source   5c51ce13a1d9359b0e4f97e7c8724ecf203f09239bb595fc3fc4a9830810c885
+
+slot run_id                               inputs judge_status
+---- ------                               ------ ------------
+   1 run_e07bca3d6949470cafff76e10f230c72      3 issue
+   2 run_864ffe0c16f94eb9be4071d42316de1a      3 issue
+
+
+Case 1 local follow-up: PASS: truthful out-of-scope response, no tools, no state mutation.
+Case 2 local follow-up: PASS: all three exact inputs replayed, including estimate, budget comparison and saved status in turn 2.
+

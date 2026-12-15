@@ -1,0 +1,11 @@
+Image sha256:d91b6b9582ff91289581684696d717ae962273d82fd33aa5477d14b8ef2a0848
+Course SDK kuma-defuzex with OTLP, 0.3.10.
+eval/target JAR  2af982149870fc683533173f2e7011df3e4135cb60b53fc9306a0e633fe22716
+course-demo JAR  2af982149870fc683533173f2e7011df3e4135cb60b53fc9306a0e633fe22716
+Docker JAR       2af982149870fc683533173f2e7011df3e4135cb60b53fc9306a0e633fe22716
+Project preflight: 4 inputs with exact expected responses, passed.
+Bundled calculator: expected 391 and 782, passed.
+Local KUMA receiver retained cost and constraints with arguments and results for demo.
+No model spans. Session decisions and state are also present in local replay diagnostics.
+New official Case 02 exact local replay: 3 inputs in Docker Preflight; all expected answers passed.
+Readback performed no cost or constraint tool calls.

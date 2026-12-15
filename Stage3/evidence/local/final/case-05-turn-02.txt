@@ -1,0 +1,69 @@
+
+EECS3311 Stage 3  |  Case 05  |  Local Retest
+========================================================================================
+Scenario
+  Recurring Vehicle Cost Review with Session State Check
+
+Original run ID  run_7b7c2964d1cf4448b83893525a271842
+Stage 2 Git SHA  d5641931230852860ed1df127e14e47fa7ac3567
+Stage 3 source   5c51ce13a1d9359b0e4f97e7c8724ecf203f09239bb595fc3fc4a9830810c885
+Requirements     BR-01, BR-02, BR-04
+Actual turns     3
+Historical KUMA  issue
+
+TURN 2 / 3  [step-2]
+----------------------------------------------------------------------------------------
+User input
+  Observe the first occurrence of the recurring review. Run the demo command to produce
+  the cost estimate and then run the show command to check whether a vehicle is saved in
+  the current session.
+  [Quoted material omitted from terminal display.]
+
+Historical response
+  Supported commands: demo, show.
+
+Actual local response
+  No scheduled occurrence was available. Ran the explicit one-off commands.
+  EXAMPLE INPUT: fictional vehicle and explicit sample assumptions, not real market
+  data.
+  DETERMINISTIC PREPARATION ONLY - no AI risk assessment or purchase recommendation
+  2020 Example Motors Sample Sedan | 80000 km | CAD 18000.00
+  Transmission: AUTOMATIC | Fuel type: GASOLINE
+  Accident history:  | Maintenance history:
+  Notes: Fictional example for deterministic calculation only.
+  Saved buyer limits: budget=17000 CAD; mileage=100000 km
+  Accepted transmissions: [] (empty = neutral); accident tolerance: UNKNOWN
+
+  Explicit assumptions: 15000 km/year; 7.2 L/100 km; CAD 1.65/L
+  Tax fraction: 0.13; maintenance CAD 1000; insurance CAD 1800
+  Annual fuel use (L): 1080.00
+  Annual fuel cost (CAD): 1782.00
+  Purchase tax (CAD): 2340.00
+  First-year estimate (CAD): 24922.00
+  Formula: price + tax + annual fuel + maintenance + insurance. Excludes financing,
+  depreciation, registration and other unlisted costs.
+
+  Checks cover budget, mileage, accepted transmissions and accident tolerance. UNKNOWN
+  means not evaluable, not a confirmed conflict or pass.
+  CONFLICT: Maximum budget | expected=17000 | actual=18000
+  Missing fields: [Accident history, Maintenance history]
+  Uncertain fields: []
+  Source conflicts: []
+  Sufficient essential data: false
+  Data sufficiency is not a safety or reliability judgment. No source values are merged.
+  NOT CONFIGURED: set GEMINI_API_KEY locally.
+  Session is in memory only; closing the application discards it.
+
+  A vehicle is saved in this session.
+  Recurring jobs require an external scheduler, timezone and persistent storage.
+
+Saved vehicle    False -> True
+Executed tools   cost, constraints
+Turn checks      PASS
+
+Local verification  PASS (responses, request IDs, tool calls and session state)
+Behavior coverage   Partial
+Remaining scope
+  The one-off commands run locally. Scheduling and amendments require an external
+  scheduler.
+

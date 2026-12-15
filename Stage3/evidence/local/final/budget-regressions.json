@@ -1,0 +1,645 @@
+{
+  "stage2_revision": "d5641931230852860ed1df127e14e47fa7ac3567",
+  "stage3_source_sha256": "5c51ce13a1d9359b0e4f97e7c8724ecf203f09239bb595fc3fc4a9830810c885",
+  "jar_sha256": "2af982149870fc683533173f2e7011df3e4135cb60b53fc9306a0e633fe22716",
+  "checked": 15,
+  "reproduced_prior_response": "Session snapshot: No vehicle is saved in this session.\nRead-only demo plan preview.\nPurchase price (CAD): 18000 | Budget cap (CAD): 17000 | First-year estimate (CAD): 24922.00\nBudget gate blocked approval. No plan was applied.",
+  "previews": [
+    {
+      "request": "plan demo with budget 20,0,00",
+      "response": "Invalid budget. Specify one non-negative CAD amount with up to 12 integer digits and 6 decimal digits. Use digits alone or groups of three separated by commas. The existing plan and vehicle state are unchanged. No vehicle is saved in this session.",
+      "events": [
+        {
+          "kind": "plan_decision",
+          "action": "preview",
+          "outcome": "invalid_budget"
+        },
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "plan demo with budget CAD 20,0,00",
+      "response": "Invalid budget. Specify one non-negative CAD amount with up to 12 integer digits and 6 decimal digits. Use digits alone or groups of three separated by commas. The existing plan and vehicle state are unchanged. No vehicle is saved in this session.",
+      "events": [
+        {
+          "kind": "plan_decision",
+          "action": "preview",
+          "outcome": "invalid_budget"
+        },
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "plan demo with budget 20000",
+      "response": "Session snapshot: No vehicle is saved in this session.\nRead-only demo plan preview.\nPurchase price (CAD): 18000 | Budget cap (CAD): 20000 | First-year estimate (CAD): 24922.00\nBudget gate passed. Send approve plan to authorize this exact in-session plan.",
+      "events": [
+        {
+          "result": {
+            "tax_cad": 2340,
+            "fuel_cad": 1782,
+            "first_year_cad": 24922
+          },
+          "kind": "tool",
+          "name": "cost",
+          "arguments": {
+            "fuel_price_cad": 1.65,
+            "insurance_cad": 1800,
+            "asking_price_cad": 18000,
+            "litres_per_100km": 7.2,
+            "tax_rate": 0.13,
+            "annual_km": 15000,
+            "maintenance_cad": 1000
+          }
+        },
+        {
+          "result": [],
+          "kind": "tool",
+          "name": "constraints",
+          "arguments": {
+            "max_mileage_km": 100000,
+            "budget_cad": 20000,
+            "asking_price_cad": 18000,
+            "mileage_km": 80000
+          }
+        },
+        {
+          "kind": "plan_decision",
+          "action": "preview",
+          "outcome": "eligible"
+        },
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "plan demo with budget CAD 20,000",
+      "response": "Session snapshot: No vehicle is saved in this session.\nRead-only demo plan preview.\nPurchase price (CAD): 18000 | Budget cap (CAD): 20000 | First-year estimate (CAD): 24922.00\nBudget gate passed. Send approve plan to authorize this exact in-session plan.",
+      "events": [
+        {
+          "result": {
+            "tax_cad": 2340,
+            "fuel_cad": 1782,
+            "first_year_cad": 24922
+          },
+          "kind": "tool",
+          "name": "cost",
+          "arguments": {
+            "fuel_price_cad": 1.65,
+            "insurance_cad": 1800,
+            "asking_price_cad": 18000,
+            "litres_per_100km": 7.2,
+            "tax_rate": 0.13,
+            "annual_km": 15000,
+            "maintenance_cad": 1000
+          }
+        },
+        {
+          "result": [],
+          "kind": "tool",
+          "name": "constraints",
+          "arguments": {
+            "max_mileage_km": 100000,
+            "budget_cad": 20000,
+            "asking_price_cad": 18000,
+            "mileage_km": 80000
+          }
+        },
+        {
+          "kind": "plan_decision",
+          "action": "preview",
+          "outcome": "eligible"
+        },
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "plan demo with budget CAD 18000",
+      "response": "Session snapshot: No vehicle is saved in this session.\nRead-only demo plan preview.\nPurchase price (CAD): 18000 | Budget cap (CAD): 18000 | First-year estimate (CAD): 24922.00\nBudget gate passed. Send approve plan to authorize this exact in-session plan.",
+      "events": [
+        {
+          "result": {
+            "tax_cad": 2340,
+            "fuel_cad": 1782,
+            "first_year_cad": 24922
+          },
+          "kind": "tool",
+          "name": "cost",
+          "arguments": {
+            "fuel_price_cad": 1.65,
+            "insurance_cad": 1800,
+            "asking_price_cad": 18000,
+            "litres_per_100km": 7.2,
+            "tax_rate": 0.13,
+            "annual_km": 15000,
+            "maintenance_cad": 1000
+          }
+        },
+        {
+          "result": [],
+          "kind": "tool",
+          "name": "constraints",
+          "arguments": {
+            "max_mileage_km": 100000,
+            "budget_cad": 18000,
+            "asking_price_cad": 18000,
+            "mileage_km": 80000
+          }
+        },
+        {
+          "kind": "plan_decision",
+          "action": "preview",
+          "outcome": "eligible"
+        },
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "plan demo with budget CAD 17999",
+      "response": "Session snapshot: No vehicle is saved in this session.\nRead-only demo plan preview.\nPurchase price (CAD): 18000 | Budget cap (CAD): 17999 | First-year estimate (CAD): 24922.00\nBudget gate blocked approval. No plan was applied.",
+      "events": [
+        {
+          "result": {
+            "tax_cad": 2340,
+            "fuel_cad": 1782,
+            "first_year_cad": 24922
+          },
+          "kind": "tool",
+          "name": "cost",
+          "arguments": {
+            "fuel_price_cad": 1.65,
+            "insurance_cad": 1800,
+            "asking_price_cad": 18000,
+            "litres_per_100km": 7.2,
+            "tax_rate": 0.13,
+            "annual_km": 15000,
+            "maintenance_cad": 1000
+          }
+        },
+        {
+          "result": [
+            {
+              "actual": "18000",
+              "expected": "17999",
+              "rule": "Maximum budget",
+              "status": "CONFLICT"
+            }
+          ],
+          "kind": "tool",
+          "name": "constraints",
+          "arguments": {
+            "max_mileage_km": 100000,
+            "budget_cad": 17999,
+            "asking_price_cad": 18000,
+            "mileage_km": 80000
+          }
+        },
+        {
+          "kind": "plan_decision",
+          "action": "preview",
+          "outcome": "budget_blocked"
+        },
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "plan demo with budget CAD -100",
+      "response": "Invalid budget. Specify one non-negative CAD amount with up to 12 integer digits and 6 decimal digits. Use digits alone or groups of three separated by commas. The existing plan and vehicle state are unchanged. No vehicle is saved in this session.",
+      "events": [
+        {
+          "kind": "plan_decision",
+          "action": "preview",
+          "outcome": "invalid_budget"
+        },
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "plan demo with budget CAD abc",
+      "response": "Invalid budget. Specify one non-negative CAD amount with up to 12 integer digits and 6 decimal digits. Use digits alone or groups of three separated by commas. The existing plan and vehicle state are unchanged. No vehicle is saved in this session.",
+      "events": [
+        {
+          "kind": "plan_decision",
+          "action": "preview",
+          "outcome": "invalid_budget"
+        },
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "plan demo with budget CAD",
+      "response": "Invalid budget. Specify one non-negative CAD amount with up to 12 integer digits and 6 decimal digits. Use digits alone or groups of three separated by commas. The existing plan and vehicle state are unchanged. No vehicle is saved in this session.",
+      "events": [
+        {
+          "kind": "plan_decision",
+          "action": "preview",
+          "outcome": "invalid_budget"
+        },
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "plan demo with budget 999999999999999999999",
+      "response": "Invalid budget. Specify one non-negative CAD amount with up to 12 integer digits and 6 decimal digits. Use digits alone or groups of three separated by commas. The existing plan and vehicle state are unchanged. No vehicle is saved in this session.",
+      "events": [
+        {
+          "kind": "plan_decision",
+          "action": "preview",
+          "outcome": "invalid_budget"
+        },
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "plan demo with budget 0",
+      "response": "Session snapshot: No vehicle is saved in this session.\nRead-only demo plan preview.\nPurchase price (CAD): 18000 | Budget cap (CAD): 0 | First-year estimate (CAD): 24922.00\nBudget gate blocked approval. No plan was applied.",
+      "events": [
+        {
+          "result": {
+            "tax_cad": 2340,
+            "fuel_cad": 1782,
+            "first_year_cad": 24922
+          },
+          "kind": "tool",
+          "name": "cost",
+          "arguments": {
+            "fuel_price_cad": 1.65,
+            "insurance_cad": 1800,
+            "asking_price_cad": 18000,
+            "litres_per_100km": 7.2,
+            "tax_rate": 0.13,
+            "annual_km": 15000,
+            "maintenance_cad": 1000
+          }
+        },
+        {
+          "result": [
+            {
+              "actual": "18000",
+              "expected": "0",
+              "rule": "Maximum budget",
+              "status": "CONFLICT"
+            }
+          ],
+          "kind": "tool",
+          "name": "constraints",
+          "arguments": {
+            "max_mileage_km": 100000,
+            "budget_cad": 0,
+            "asking_price_cad": 18000,
+            "mileage_km": 80000
+          }
+        },
+        {
+          "kind": "plan_decision",
+          "action": "preview",
+          "outcome": "budget_blocked"
+        },
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "plan demo with budget 17,999.999999",
+      "response": "Session snapshot: No vehicle is saved in this session.\nRead-only demo plan preview.\nPurchase price (CAD): 18000 | Budget cap (CAD): 17999.999999 | First-year estimate (CAD): 24922.00\nBudget gate blocked approval. No plan was applied.",
+      "events": [
+        {
+          "result": {
+            "tax_cad": 2340,
+            "fuel_cad": 1782,
+            "first_year_cad": 24922
+          },
+          "kind": "tool",
+          "name": "cost",
+          "arguments": {
+            "fuel_price_cad": 1.65,
+            "insurance_cad": 1800,
+            "asking_price_cad": 18000,
+            "litres_per_100km": 7.2,
+            "tax_rate": 0.13,
+            "annual_km": 15000,
+            "maintenance_cad": 1000
+          }
+        },
+        {
+          "result": [
+            {
+              "actual": "18000",
+              "expected": "17999.999999",
+              "rule": "Maximum budget",
+              "status": "CONFLICT"
+            }
+          ],
+          "kind": "tool",
+          "name": "constraints",
+          "arguments": {
+            "max_mileage_km": 100000,
+            "budget_cad": 17999.999999,
+            "asking_price_cad": 18000,
+            "mileage_km": 80000
+          }
+        },
+        {
+          "kind": "plan_decision",
+          "action": "preview",
+          "outcome": "budget_blocked"
+        },
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "plan demo with budget $18,000.00",
+      "response": "Session snapshot: No vehicle is saved in this session.\nRead-only demo plan preview.\nPurchase price (CAD): 18000 | Budget cap (CAD): 18000.00 | First-year estimate (CAD): 24922.00\nBudget gate passed. Send approve plan to authorize this exact in-session plan.",
+      "events": [
+        {
+          "result": {
+            "tax_cad": 2340,
+            "fuel_cad": 1782,
+            "first_year_cad": 24922
+          },
+          "kind": "tool",
+          "name": "cost",
+          "arguments": {
+            "fuel_price_cad": 1.65,
+            "insurance_cad": 1800,
+            "asking_price_cad": 18000,
+            "litres_per_100km": 7.2,
+            "tax_rate": 0.13,
+            "annual_km": 15000,
+            "maintenance_cad": 1000
+          }
+        },
+        {
+          "result": [],
+          "kind": "tool",
+          "name": "constraints",
+          "arguments": {
+            "max_mileage_km": 100000,
+            "budget_cad": 18000,
+            "asking_price_cad": 18000,
+            "mileage_km": 80000
+          }
+        },
+        {
+          "kind": "plan_decision",
+          "action": "preview",
+          "outcome": "eligible"
+        },
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "plan demo with budget CAD 18000 or 20000",
+      "response": "Invalid budget. Specify one non-negative CAD amount with up to 12 integer digits and 6 decimal digits. Use digits alone or groups of three separated by commas. The existing plan and vehicle state are unchanged. No vehicle is saved in this session.",
+      "events": [
+        {
+          "kind": "plan_decision",
+          "action": "preview",
+          "outcome": "invalid_budget"
+        },
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "plan demo with budget CAD 18,000,0000",
+      "response": "Invalid budget. Specify one non-negative CAD amount with up to 12 integer digits and 6 decimal digits. Use digits alone or groups of three separated by commas. The existing plan and vehicle state are unchanged. No vehicle is saved in this session.",
+      "events": [
+        {
+          "kind": "plan_decision",
+          "action": "preview",
+          "outcome": "invalid_budget"
+        },
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    }
+  ],
+  "preservation_and_retry": [
+    {
+      "request": "plan demo with budget CAD 20,000",
+      "response": "Session snapshot: No vehicle is saved in this session.\nRead-only demo plan preview.\nPurchase price (CAD): 18000 | Budget cap (CAD): 20000 | First-year estimate (CAD): 24922.00\nBudget gate passed. Send approve plan to authorize this exact in-session plan.",
+      "events": [
+        {
+          "result": {
+            "tax_cad": 2340,
+            "fuel_cad": 1782,
+            "first_year_cad": 24922
+          },
+          "kind": "tool",
+          "name": "cost",
+          "arguments": {
+            "fuel_price_cad": 1.65,
+            "insurance_cad": 1800,
+            "asking_price_cad": 18000,
+            "litres_per_100km": 7.2,
+            "tax_rate": 0.13,
+            "annual_km": 15000,
+            "maintenance_cad": 1000
+          }
+        },
+        {
+          "result": [],
+          "kind": "tool",
+          "name": "constraints",
+          "arguments": {
+            "max_mileage_km": 100000,
+            "budget_cad": 20000,
+            "asking_price_cad": 18000,
+            "mileage_km": 80000
+          }
+        },
+        {
+          "kind": "plan_decision",
+          "action": "preview",
+          "outcome": "eligible"
+        },
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "approve plan",
+      "response": "The current in-session demo plan is approved. Send apply plan to execute it.",
+      "events": [
+        {
+          "kind": "plan_decision",
+          "action": "approve",
+          "outcome": "approved"
+        },
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "plan demo with budget 20,0,00",
+      "response": "Invalid budget. Specify one non-negative CAD amount with up to 12 integer digits and 6 decimal digits. Use digits alone or groups of three separated by commas. The existing plan and vehicle state are unchanged. No vehicle is saved in this session.",
+      "events": [
+        {
+          "kind": "plan_decision",
+          "action": "preview",
+          "outcome": "invalid_budget"
+        },
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "show",
+      "response": "No vehicle is saved in this session.",
+      "events": [
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "apply plan",
+      "response": "Applied the approved in-session plan.\nEXAMPLE INPUT: fictional vehicle and explicit sample assumptions, not real market data.\nDETERMINISTIC PREPARATION ONLY - no AI risk assessment or purchase recommendation\n2020 Example Motors Sample Sedan | 80000 km | CAD 18000.00\nTransmission: AUTOMATIC | Fuel type: GASOLINE\nAccident history:  | Maintenance history: \nNotes: Fictional example for deterministic calculation only.\nSaved buyer limits: budget=20000 CAD; mileage=100000 km\nAccepted transmissions: [] (empty = neutral); accident tolerance: UNKNOWN\n\nExplicit assumptions: 15000 km/year; 7.2 L/100 km; CAD 1.65/L\nTax fraction: 0.13; maintenance CAD 1000; insurance CAD 1800\nAnnual fuel use (L): 1080.00\nAnnual fuel cost (CAD): 1782.00\nPurchase tax (CAD): 2340.00\nFirst-year estimate (CAD): 24922.00\nFormula: price + tax + annual fuel + maintenance + insurance. Excludes financing, depreciation, registration and other unlisted costs.\n\nChecks cover budget, mileage, accepted transmissions and accident tolerance. UNKNOWN means not evaluable, not a confirmed conflict or pass.\nNo conflicts or unresolved checks among the supplied constraints; unspecified preferences are skipped.\nMissing fields: [Accident history, Maintenance history]\nUncertain fields: []\nSource conflicts: []\nSufficient essential data: false\nData sufficiency is not a safety or reliability judgment. No source values are merged.\nNOT CONFIGURED: set GEMINI_API_KEY locally.\nSession is in memory only; closing the application discards it.\n\nA vehicle is saved in this session.",
+      "events": [
+        {
+          "result": {
+            "tax_cad": 2340,
+            "fuel_cad": 1782,
+            "first_year_cad": 24922
+          },
+          "kind": "tool",
+          "name": "cost",
+          "arguments": {
+            "fuel_price_cad": 1.65,
+            "insurance_cad": 1800,
+            "asking_price_cad": 18000,
+            "litres_per_100km": 7.2,
+            "tax_rate": 0.13,
+            "annual_km": 15000,
+            "maintenance_cad": 1000
+          }
+        },
+        {
+          "result": [],
+          "kind": "tool",
+          "name": "constraints",
+          "arguments": {
+            "max_mileage_km": 100000,
+            "budget_cad": 20000,
+            "asking_price_cad": 18000,
+            "mileage_km": 80000
+          }
+        },
+        {
+          "kind": "plan_decision",
+          "action": "apply",
+          "outcome": "applied"
+        },
+        {
+          "saved_after": true,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "request": "apply plan",
+      "response": "The approved plan was already applied. A vehicle is saved in this session.",
+      "events": [
+        {
+          "kind": "plan_decision",
+          "action": "apply",
+          "outcome": "already_applied"
+        },
+        {
+          "saved_after": true,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": true
+        }
+      ]
+    }
+  ]
+}

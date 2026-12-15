@@ -1,0 +1,8 @@
+{
+  "offline_project_preflight": "PASS",
+  "kuma_sdk": "0.3.10",
+  "image_id": "sha256:d91b6b9582ff91289581684696d717ae962273d82fd33aa5477d14b8ef2a0848",
+  "course_demo_jar_sha256": "2af982149870fc683533173f2e7011df3e4135cb60b53fc9306a0e633fe22716",
+  "docker_jar_sha256": "2af982149870fc683533173f2e7011df3e4135cb60b53fc9306a0e633fe22716",
+  "target_jar_sha256": "2af982149870fc683533173f2e7011df3e4135cb60b53fc9306a0e633fe22716"
+}

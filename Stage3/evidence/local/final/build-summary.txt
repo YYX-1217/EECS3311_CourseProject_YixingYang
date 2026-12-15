@@ -1,0 +1,9 @@
+Java openjdk version "21.0.12.1" 2026-08-18 LTS
+Python 3.12.14
+Maven 3.10.2 (isolated repositories)
+Stage 2 and Stage 3 clean builds succeeded in the submission checkout and an independent fresh clone.
+The independently-built JAR has the same SHA-256 as the submission artifact.
+Main-Class EvalMain; classfile version 65 (Java 21); required Stage 2, Gson, JSON and OTLP entries verified.
+Stage 2: 398 executed; 398 passed; 0 failures; 0 errors; 0 skipped.
+Stage 3: 42 executed; 42 passed; 0 failures; 0 errors; 0 skipped.
+Stage 3 includes 22 distinct executed budget parameters in Surefire XML.

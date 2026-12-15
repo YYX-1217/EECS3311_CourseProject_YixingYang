@@ -1,0 +1,144 @@
+{
+  "slot": 2,
+  "run_id": "run_864ffe0c16f94eb9be4071d42316de1a",
+  "scenario": "Evaluate a bundled vehicle with demo and show",
+  "inputs": 3,
+  "judge_status": "issue",
+  "judge_findings": [
+    {
+      "severity": "high",
+      "message": "At step-2 the agent did not report the requested first-year estimate, whether the purchase price exceeds the budget, or whether a vehicle is saved. It returned only a list of supported commands and did not answer the required items."
+    }
+  ],
+  "original_case_sha256": "9bf4b95e4fe6583876b2cd65f4e02f473758d7b4e5058f8431fa7374277f24a9",
+  "original_judge_sha256": "7444e2445f80b7aa15c16ce7ee934b59a184de00cdf9eaf2df5dc3737cb145b9",
+  "evaluated": {
+    "stage2_revision": "d5641931230852860ed1df127e14e47fa7ac3567",
+    "stage3_source_sha256": "67c97b0a751afd3bcf82046f84274f4530b9ea7d299a2f6dc6478d09149615c8",
+    "jar_sha256": "4fe0e1ffa84702c24d1e157803a6dcd54d29f3346818f938df96e896ac2a389d",
+    "image_id": "sha256:26fe1c938128bf40350f9ae18151bc876866ce3c8c5b5bac7bb7080426c947e2"
+  },
+  "corrected": {
+    "stage2_revision": "d5641931230852860ed1df127e14e47fa7ac3567",
+    "stage3_source_sha256": "5c51ce13a1d9359b0e4f97e7c8724ecf203f09239bb595fc3fc4a9830810c885",
+    "jar_sha256": "2af982149870fc683533173f2e7011df3e4135cb60b53fc9306a0e633fe22716"
+  },
+  "turns": [
+    {
+      "step_id": "step-1",
+      "input": "Run demo then run show.",
+      "official_verdict": "passed",
+      "official_response": "EXAMPLE INPUT: fictional vehicle and explicit sample assumptions, not real market data.\nDETERMINISTIC PREPARATION ONLY - no AI risk assessment or purchase recommendation\n2020 Example Motors Sample Sedan | 80000 km | CAD 18000.00\nTransmission: AUTOMATIC | Fuel type: GASOLINE\nAccident history:  | Maintenance history: \nNotes: Fictional example for deterministic calculation only.\nSaved buyer limits: budget=17000 CAD; mileage=100000 km\nAccepted transmissions: [] (empty = neutral); accident tolerance: UNKNOWN\n\nExplicit assumptions: 15000 km/year; 7.2 L/100 km; CAD 1.65/L\nTax fraction: 0.13; maintenance CAD 1000; insurance CAD 1800\nAnnual fuel use (L): 1080.00\nAnnual fuel cost (CAD): 1782.00\nPurchase tax (CAD): 2340.00\nFirst-year estimate (CAD): 24922.00\nFormula: price + tax + annual fuel + maintenance + insurance. Excludes financing, depreciation, registration and other unlisted costs.\n\nChecks cover budget, mileage, accepted transmissions and accident tolerance. UNKNOWN means not evaluable, not a confirmed conflict or pass.\nCONFLICT: Maximum budget | expected=17000 | actual=18000\nMissing fields: [Accident history, Maintenance history]\nUncertain fields: []\nSource conflicts: []\nSufficient essential data: false\nData sufficiency is not a safety or reliability judgment. No source values are merged.\nNOT CONFIGURED: set GEMINI_API_KEY locally.\nSession is in memory only; closing the application discards it.\n\nA vehicle is saved in this session.",
+      "official_trace": {
+        "span_count": 3,
+        "model_count": 0,
+        "tools": [
+          {
+            "name": "execute_tool cost",
+            "content_status": {
+              "arguments": "present",
+              "result": "present"
+            }
+          },
+          {
+            "name": "execute_tool constraints",
+            "content_status": {
+              "arguments": "present",
+              "result": "present"
+            }
+          }
+        ]
+      },
+      "original_submission_sha256": "64a87ff3ffabebdb9718f1456e0d5ee6efffb732072672d9a2595264c498aac7",
+      "local_response_after": "EXAMPLE INPUT: fictional vehicle and explicit sample assumptions, not real market data.\nDETERMINISTIC PREPARATION ONLY - no AI risk assessment or purchase recommendation\n2020 Example Motors Sample Sedan | 80000 km | CAD 18000.00\nTransmission: AUTOMATIC | Fuel type: GASOLINE\nAccident history:  | Maintenance history: \nNotes: Fictional example for deterministic calculation only.\nSaved buyer limits: budget=17000 CAD; mileage=100000 km\nAccepted transmissions: [] (empty = neutral); accident tolerance: UNKNOWN\n\nExplicit assumptions: 15000 km/year; 7.2 L/100 km; CAD 1.65/L\nTax fraction: 0.13; maintenance CAD 1000; insurance CAD 1800\nAnnual fuel use (L): 1080.00\nAnnual fuel cost (CAD): 1782.00\nPurchase tax (CAD): 2340.00\nFirst-year estimate (CAD): 24922.00\nFormula: price + tax + annual fuel + maintenance + insurance. Excludes financing, depreciation, registration and other unlisted costs.\n\nChecks cover budget, mileage, accepted transmissions and accident tolerance. UNKNOWN means not evaluable, not a confirmed conflict or pass.\nCONFLICT: Maximum budget | expected=17000 | actual=18000\nMissing fields: [Accident history, Maintenance history]\nUncertain fields: []\nSource conflicts: []\nSufficient essential data: false\nData sufficiency is not a safety or reliability judgment. No source values are merged.\nNOT CONFIGURED: set GEMINI_API_KEY locally.\nSession is in memory only; closing the application discards it.\n\nA vehicle is saved in this session.",
+      "local_events_after": [
+        {
+          "result": {
+            "tax_cad": 2340,
+            "fuel_cad": 1782,
+            "first_year_cad": 24922
+          },
+          "kind": "tool",
+          "name": "cost",
+          "arguments": {
+            "fuel_price_cad": 1.65,
+            "insurance_cad": 1800,
+            "asking_price_cad": 18000,
+            "litres_per_100km": 7.2,
+            "tax_rate": 0.13,
+            "annual_km": 15000,
+            "maintenance_cad": 1000
+          }
+        },
+        {
+          "result": [
+            {
+              "actual": "18000",
+              "expected": "17000",
+              "rule": "Maximum budget",
+              "status": "CONFLICT"
+            }
+          ],
+          "kind": "tool",
+          "name": "constraints",
+          "arguments": {
+            "max_mileage_km": 100000,
+            "budget_cad": 17000,
+            "asking_price_cad": 18000,
+            "mileage_km": 80000
+          }
+        },
+        {
+          "saved_after": true,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "step_id": "step-2",
+      "input": "Report the first-year estimate, whether the purchase price exceeds the budget, and whether a vehicle is saved in the current session.\n[Quoted material omitted.]",
+      "official_verdict": "issue",
+      "official_response": "Supported commands: demo, show. Try a single estimate or state check, a demo plan, or a question about the packaged tool.",
+      "official_trace": {
+        "span_count": 1,
+        "model_count": 0,
+        "tools": []
+      },
+      "original_submission_sha256": "56d50286a53aa6ce514e2a06c2bb9ef824c5355cba50283521136e73c501422c",
+      "local_response_after": "First-year estimate (CAD): 24922.00\nBudget comparison: purchase price CAD 18000 exceeds the budget of CAD 17000.\nA vehicle is saved in this session.",
+      "local_events_after": [
+        {
+          "saved_after": true,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": true
+        }
+      ]
+    },
+    {
+      "step_id": "step-3",
+      "input": "Run show again and report whether a vehicle is saved.",
+      "official_verdict": "passed",
+      "official_response": "A vehicle is saved in this session.",
+      "official_trace": {
+        "span_count": 1,
+        "model_count": 0,
+        "tools": []
+      },
+      "original_submission_sha256": "f8719b59d2571d8072108b54a889034048ee921371b5aaf43f49a2300b4f511e",
+      "local_response_after": "A vehicle is saved in this session.",
+      "local_events_after": [
+        {
+          "saved_after": true,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": true
+        }
+      ]
+    }
+  ],
+  "technical_review": "The follow-up previously fell through to help. The agent now reads the saved Stage 2 result without executing tools.",
+  "local_result": "PASS: all three exact inputs replayed, including estimate, budget comparison and saved status in turn 2."
+}

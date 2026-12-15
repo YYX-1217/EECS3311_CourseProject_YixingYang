@@ -7,9 +7,18 @@
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <stage2.revision>unrecorded</stage2.revision>
+    <stage3.source.sha256>unrecorded</stage3.source.sha256>
+    <otel.version>1.68.0</otel.version>
   </properties>
 
   <dependencies>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.13.2</version>
+      <scope>test</scope>
+    </dependency>
     <dependency>
       <groupId>ca.yorku.eecs3311</groupId>
       <artifactId>used-car-assistant</artifactId>
@@ -19,6 +28,16 @@
       <groupId>org.json</groupId>
       <artifactId>json</artifactId>
       <version>20260814</version>
+    </dependency>
+    <dependency>
+      <groupId>io.opentelemetry</groupId>
+      <artifactId>opentelemetry-sdk-trace</artifactId>
+      <version>${otel.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.opentelemetry</groupId>
+      <artifactId>opentelemetry-exporter-otlp</artifactId>
+      <version>${otel.version}</version>
     </dependency>
   </dependencies>
 
@@ -41,8 +60,13 @@
             <configuration>
               <createDependencyReducedPom>false</createDependencyReducedPom>
               <transformers>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
                   <mainClass>EvalMain</mainClass>
+                  <manifestEntries>
+                    <Stage2-Revision>${stage2.revision}</Stage2-Revision>
+                    <Stage3-Source-SHA256>${stage3.source.sha256}</Stage3-Source-SHA256>
+                  </manifestEntries>
                 </transformer>
               </transformers>
             </configuration>

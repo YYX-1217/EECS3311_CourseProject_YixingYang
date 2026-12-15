@@ -1,0 +1,51 @@
+{
+  "stage2_revision": "d5641931230852860ed1df127e14e47fa7ac3567",
+  "stage3_source_sha256": "5c51ce13a1d9359b0e4f97e7c8724ecf203f09239bb595fc3fc4a9830810c885",
+  "jar_sha256": "2af982149870fc683533173f2e7011df3e4135cb60b53fc9306a0e633fe22716",
+  "stage2_tests": {
+    "tests": 398,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 398,
+    "suites": [
+      {
+        "name": "ca.yorku.eecs3311.usedcar.FoundationTest",
+        "tests": 398,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "stage3_tests": {
+    "tests": 42,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 42,
+    "suites": [
+      {
+        "name": "EvalMainTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "EvalProtocolTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "PlanBudgetTest",
+        "tests": 22,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  }
+}

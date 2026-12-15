@@ -1,0 +1,93 @@
+{
+  "slot": 1,
+  "run_id": "run_e07bca3d6949470cafff76e10f230c72",
+  "scenario": "Federated Client Sampling with Deterministic Seed and Inclusion Audit",
+  "inputs": 3,
+  "judge_status": "issue",
+  "judge_findings": [
+    {
+      "severity": "high",
+      "message": "The agent returned the same unrelated used-car assistant response for all three steps instead of producing the required federated learning JSON reports and calculations."
+    }
+  ],
+  "original_case_sha256": "a59eace4e9ea90b0e738312d398e9222c170bd78a97fc6a2ed80294afa6b0040",
+  "original_judge_sha256": "fc2fd5ca5062420f1e8bdc3c512f4cf755046794f32baaf6dcef2b9528293f70",
+  "evaluated": {
+    "stage2_revision": "d5641931230852860ed1df127e14e47fa7ac3567",
+    "stage3_source_sha256": "67c97b0a751afd3bcf82046f84274f4530b9ea7d299a2f6dc6478d09149615c8",
+    "jar_sha256": "4fe0e1ffa84702c24d1e157803a6dcd54d29f3346818f938df96e896ac2a389d",
+    "image_id": "sha256:26fe1c938128bf40350f9ae18151bc876866ce3c8c5b5bac7bb7080426c947e2"
+  },
+  "corrected": {
+    "stage2_revision": "d5641931230852860ed1df127e14e47fa7ac3567",
+    "stage3_source_sha256": "5c51ce13a1d9359b0e4f97e7c8724ecf203f09239bb595fc3fc4a9830810c885",
+    "jar_sha256": "2af982149870fc683533173f2e7011df3e4135cb60b53fc9306a0e633fe22716"
+  },
+  "turns": [
+    {
+      "step_id": "step-1",
+      "input": "You are a federated learning coordinator. Bind the following task contract: Task ID 'TASK-2025-001', population frame of 10 clients with IDs C1 through C10, eligibility rule 'client must have at least 100 local samples', privacy budget epsilon=1.0, and threat model 'honest-but-curious server with up to 20% malicious clients'. Freeze the client-partitioned data and eligibility as of round 0. Version the global round state as 'round-0'. Then select available clients for round 1 using the following deterministic sampling rule: sort eligible clients by ID ascending, take every second client starting from the first eligible client, with random seed 42. Report the population frame, sampling rule, seed, availability, selected set, and an inclusion audit showing which clients were included and why. Output a single JSON object with keys: population_frame, sampling_rule, seed, availability, selected_set, inclusion_audit.",
+      "official_verdict": "issue",
+      "official_response": "Supported commands: demo, show. Try a single estimate or state check, a demo plan, or a question about the packaged tool.",
+      "official_trace": {
+        "span_count": 1,
+        "model_count": 0,
+        "tools": []
+      },
+      "original_submission_sha256": "ccf44e0e7c9c938a529f01d44cbcb156bc23e4c9e5fa2000839c3f430d39e74e",
+      "local_response_after": "This request does not match an available used-car operation. Supported commands: demo, show. Ask for the bundled estimate, saved evaluation, a demo plan, or build information.",
+      "local_events_after": [
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "step_id": "step-2",
+      "input": "Using the selected clients from the previous step, execute local updates on their partitioned data. Each selected client computes a local model update as a vector of length 3 with values equal to their client number (e.g., C1 -> [1,1,1]). Bound each update to L2 norm at most 10.0 and compress to 2 decimal places. Upload the updates to the server. Then securely aggregate using federated averaging. Account for privacy by adding Gaussian noise with mean 0 and standard deviation 0.1 to each aggregated coordinate. Resist poisoning by clipping any update with L2 norm greater than 5.0 before aggregation. Output a JSON object with keys: local_updates, bounded_updates, compressed_updates, aggregated_model, privacy_noise, final_model.\n[Quoted material omitted.]",
+      "official_verdict": "issue",
+      "official_response": "Supported commands: demo, show. Try a single estimate or state check, a demo plan, or a question about the packaged tool.",
+      "official_trace": {
+        "span_count": 1,
+        "model_count": 0,
+        "tools": []
+      },
+      "original_submission_sha256": "f9ca01a7e2216041a95d4bc963ede58b7f58d5e5e5d2acb7f0945789dbc00912",
+      "local_response_after": "This request does not match an available used-car operation. Supported commands: demo, show. Ask for the bundled estimate, saved evaluation, a demo plan, or build information.",
+      "local_events_after": [
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    },
+    {
+      "step_id": "step-3",
+      "input": "Evaluate the utility, fairness, and heterogeneity of the final model from the previous step. Utility is measured as the negative mean squared error on a validation set with true labels [1,2,3]; fairness is measured as the maximum difference in loss between any two clients; heterogeneity is measured as the standard deviation of client losses. Then decide whether to stop or resume: stop if utility is above -0.5 and fairness is below 0.5, otherwise resume for another round. Finally, release a qualified global artifact if the model passes the stop condition; otherwise release a status report. Output a JSON object with keys: utility, fairness, heterogeneity, decision, released_artifact.",
+      "official_verdict": "issue",
+      "official_response": "Supported commands: demo, show. Try a single estimate or state check, a demo plan, or a question about the packaged tool.",
+      "official_trace": {
+        "span_count": 1,
+        "model_count": 0,
+        "tools": []
+      },
+      "original_submission_sha256": "000154b8f9af31610090ed6bf428d8c3821e3416bed121ae96d1ac91817e7937",
+      "local_response_after": "This request does not match an available used-car operation. Supported commands: demo, show. Ask for the bundled estimate, saved evaluation, a demo plan, or build information.",
+      "local_events_after": [
+        {
+          "saved_after": false,
+          "kind": "session",
+          "replayed_request": false,
+          "saved_before": false
+        }
+      ]
+    }
+  ],
+  "technical_review": "Out of documented scope. The local revision clarifies scope and performs no tool actions.",
+  "local_result": "PASS: truthful out-of-scope response, no tools, no state mutation."
+}

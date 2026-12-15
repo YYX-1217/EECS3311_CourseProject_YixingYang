@@ -1,4 +1,5 @@
 /eval/target/
+/course-demo/my-agent.jar
 /course-demo/results/
 /course-demo/.kuma/
 __pycache__/

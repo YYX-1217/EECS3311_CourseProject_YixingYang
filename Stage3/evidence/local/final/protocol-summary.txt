@@ -1,0 +1,4 @@
+PASS: Case 08 replay, four-command session, fresh state, stderr error path.
+All 30 private original and public redacted turns agree in responses, tools, plan decisions and state.
+10 response sets verified: 6 full, 4 partial. Each historical Judge verdict remains issue.
+All 10 individual PowerShell commands, single-turn view and all-case view were exercised.
